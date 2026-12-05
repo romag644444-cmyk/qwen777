@@ -1,0 +1,26 @@
+plugins { id "com.android.application" }
+
+android {
+    namespace "com.warpvpn.app"
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.warpvpn.app"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+    buildTypes {
+        release { minifyEnabled false; signingConfig signingConfigs.debug }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    packaging { jniLibs { useLegacyPackaging true } }
+}
+
+dependencies {
+    implementation "com.zaneschepke:amneziawg-android:1.2.2"
+    implementation "com.squareup.okhttp3:okhttp:4.12.0"
+}
